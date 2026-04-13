@@ -1,0 +1,50 @@
+{
+  "name": "vacation-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "npm run test:orchestrator && npm run test:web",
+    "test:coverage": "npm run test:orchestrator:coverage && npm run test:web:coverage",
+    "test:orchestrator": "npm --prefix orchestrator run test",
+    "test:orchestrator:coverage": "npm --prefix orchestrator run test:coverage",
+    "test:web": "vitest run",
+    "test:web:watch": "vitest",
+    "test:web:coverage": "vitest run --coverage --config vitest.config.ts",
+    "lint": "eslint",
+    "orchestrator:dev": "npm --prefix orchestrator run dev",
+    "orchestrator:build": "npm --prefix orchestrator run build",
+    "orchestrator:start": "npm --prefix orchestrator run start",
+    "build:figma:desktop": "node scripts/build-figma-bundle.mjs --source figma-make --target public/figma",
+    "build:figma:mobile": "node scripts/build-figma-bundle.mjs --source figma-make-mobile --target public/figma-mobile",
+    "build:figma:all": "npm run build:figma:desktop && npm run build:figma:mobile",
+    "verify:figma:all": "node scripts/verify-figma-bundle.mjs --source figma-make --target public/figma && node scripts/verify-figma-bundle.mjs --source figma-make-mobile --target public/figma-mobile"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "next": "^15.5.9",
+    "node-fetch": "^2.7.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^4.0.18",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.2",
+    "jsdom": "^28.0.0",
+    "supabase": "^2.51.0",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4.0.18"
+  }
+}
